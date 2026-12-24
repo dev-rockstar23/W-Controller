@@ -1,0 +1,19 @@
+# W-Controller dependencies
+# Core
+scapy>=2.5.0
+requests>=2.32.0
+
+# Tuya devices
+tinytuya>=3.0.0
+
+# UPnP/DLNA devices
+upnpclient>=0.5.0
+
+# BLE devices (for future use)
+bleak>=0.22.0
+
+# TUI menus
+pick>=2.5.0
+
+# Configuration
+python-dotenv>=1.0.0
