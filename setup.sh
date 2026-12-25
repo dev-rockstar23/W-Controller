@@ -36,11 +36,22 @@ case "$ENV_TYPE" in
             SUDO=""
         fi
         $SUDO apt-get update -y
-        echo "[*] Installing system dependencies (libpcap, libusb, python3-pip)..."
-        $SUDO apt-get install -y python3-pip python3-dev libpcap-dev libusb-1.0-0-dev
+        echo "[*] Installing system dependencies (libpcap, libusb, python3-pip, python3-venv)..."
+        $SUDO apt-get install -y python3-pip python3-venv python3-dev libpcap-dev libusb-1.0-0-dev
         echo "[*] Installing Python dependencies..."
-        pip3 install --upgrade pip
-        pip3 install -r requirements.txt
+        # Kali uses PEP 668 externally-managed-environment
+        # Use pip with --break-system-packages
+        if pip3 install --break-system-packages -r requirements.txt 2>/dev/null; then
+            echo "[+] Installed packages globally (break-system-packages mode)"
+        else
+            echo "[*] Creating virtual environment..."
+            python3 -m venv "${HOME}/.wcontroller-venv"
+            source "${HOME}/.wcontroller-venv/bin/activate"
+            pip install --upgrade pip
+            pip install -r requirements.txt
+            echo "[+] Installed packages in virtual environment"
+            echo "[!] To activate: source ${HOME}/.wcontroller-venv/bin/activate"
+        fi
         ;;
 esac
 
