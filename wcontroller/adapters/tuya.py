@@ -4,6 +4,7 @@ import hashlib
 import struct
 from typing import List, Optional
 from .base import BaseAdapter, Control, register_adapter
+from wcontroller.core.storage import DeviceCache
 
 
 @register_adapter
@@ -293,7 +294,6 @@ class TuyaAdapter(BaseAdapter):
 
         # Try to get local_key from cache or prompt user
         try:
-            from .storage import DeviceCache
             cache = DeviceCache()
             device = cache.get_device_by_mac(self.device_mac) if self.device_mac else None
             if device:
