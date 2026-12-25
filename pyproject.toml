@@ -1,0 +1,62 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wcontroller"
+version = "0.1.0"
+description = "Wireless device controller for Kali Linux and Termux"
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "MIT"}
+authors = [
+    {name = "Rockstar W-Controller Team"}
+]
+keywords = ["smart-home", "upnp", "tuya", "ble", "iot", "kali", "termux"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Environment :: Console :: Curses",
+    "Intended Audience :: Developers",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Home Automation",
+    "Topic :: IoT",
+]
+dependencies = [
+    "scapy>=2.5.0",
+    "requests>=2.32.0",
+    "tinytuya>=3.0.0",
+    "upnpclient>=0.5.0",
+    "bleak>=0.22.0",
+    "pick>=2.5.0",
+    "python-dotenv>=1.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.21.0",
+]
+
+[project.scripts]
+wcontroller = "wcontroller.main:main"
+
+[project.urls]
+Homepage = "https://github.com/rockstar-wcontroller/w-controller"
+Repository = "https://github.com/rockstar-wcontroller/w-controller"
+
+[tool.setuptools.packages.find]
+include = ["wcontroller*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
