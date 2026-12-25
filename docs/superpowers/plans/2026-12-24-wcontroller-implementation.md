@@ -79,23 +79,25 @@
 
 ---
 
-### Task 4: Protocol Adapters (UPnP and Tuya)
+### Task 4: Protocol Adapters (UPnP, Tuya, and BLE)
 
 **Files:**
 - Create: `wcontroller/adapters/base.py` (Abstract class)
 - Create: `wcontroller/adapters/upnp.py`
 - Create: `wcontroller/adapters/tuya.py`
+- Create: `wcontroller/adapters/bluetooth.py`
+- Create: `wcontroller/adapters/__init__.py`
 - Test: `tests/test_adapters.py`
 
 **Interfaces:**
 - Consumes: `DiscoveredDevice` from Task 3.
 - Produces: `BaseAdapter.get_controls()` -> List of strings; `BaseAdapter.execute(control_id)` -> Success/Failure.
 
-- [ ] **Step 1: Create `BaseAdapter` interface**
-- [ ] **Step 2: Implement `UPnPAdapter`**
-- [ ] **Step 3: Implement `TuyaAdapter`**
-- [ ] **Step 4: Write tests for Adapter selection**
-- [ ] **Step 5: Commit**
+- [x] **Step 1: Create `BaseAdapter` interface**
+- [x] **Step 2: Implement `UPnPAdapter`**
+- [x] **Step 3: Implement `TuyaAdapter`**
+- [x] **Step 4: Implement `BLEAdapter`**
+- [x] **Step 5: Write tests for Adapter selection**
 
 ---
 
@@ -108,8 +110,8 @@
 **Interfaces:**
 - Consumes: `DiscoveryEngine`, `DeviceCache`, and `ProtocolAdapters`.
 
-- [ ] **Step 1: Implement Main Menu**
-- [ ] **Step 2: Implement Scan Results Menu**
-- [ ] **Step 3: Implement Device Control Menu**
-- [ ] **Step 4: Final Integration Run**
-- [ ] **Step 5: Commit**
+- [x] **Step 1: Implement Main Menu**
+- [x] **Step 2: Implement Scan Results Menu**
+- [x] **Step 3: Implement Device Control Menu**
+- [x] **Step 4: Final Integration Run**
+- [x] **Step 5: Commit**

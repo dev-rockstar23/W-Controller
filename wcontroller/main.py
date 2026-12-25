@@ -3,6 +3,7 @@
 
 import sys
 from . import __title__, __subtitle__, __version__
+from .tui import MainMenu
 
 def print_branding():
     """Print the Rockstar branding for W-Controller."""
@@ -18,16 +19,10 @@ v{__version__:^46}
 def main():
     """Main entry point for W-Controller."""
     print_branding()
-    print("W-Controller: Wireless Device Controller")
-    print("=" * 50)
-    print("\nThis tool allows you to discover and control smart devices")
-    print("over WiFi/BLE without any IR integration.")
-    print("\nCommands:")
-    print("  scan     - Scan for devices on the network")
-    print("  list     - Show saved devices")
-    print("  control  - Control a saved device")
-    print("  help     - Show this help")
-    print("  quit     - Exit")
+
+    # Start the interactive TUI
+    menu = MainMenu()
+    menu.show()
 
     return 0
 
