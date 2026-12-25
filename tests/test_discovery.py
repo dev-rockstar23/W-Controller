@@ -25,8 +25,9 @@ class TestDiscoveryEngine(unittest.TestCase):
     def setUp(self):
         self.engine = DiscoveryEngine()
 
+    @patch('wcontroller.core.discovery.DiscoveryEngine._arp_scan')
     @patch('wcontroller.core.discovery.DiscoveryEngine._simple_ping_scan')
-    def test_scan_lan_returns_devices(self, mock_simple_ping):
+    def test_scan_lan_returns_devices(self, mock_simple_ping, mock_arp_scan):
         # Mock the simple_ping_scan to return test devices
         mock_simple_ping.return_value = [
             DiscoveredDevice(
