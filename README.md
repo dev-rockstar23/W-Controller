@@ -15,12 +15,18 @@ Discover and control smart home devices over WiFi/BLE without any IR integration
 
 ```bash
 # Clone the repository
-git clone <repo-url>
-cd w-controller
+git clone https://github.com/dev-rockstar23/W-Controller.git
+cd W-Controller
 
 # Run the installer
 chmod +x setup.sh
 ./setup.sh
+```
+
+**Note for Kali Linux (Python 3.14+):** The installer handles PEP 668 restrictions automatically. If a virtual environment is created, activate it first:
+
+```bash
+source ~/.wcontroller-venv/bin/activate
 ```
 
 ## Usage

@@ -278,6 +278,14 @@ class BLEAdapter(BaseAdapter):
             print(f"[W-Controller] BLE read error: {e}")
             return False
 
+    def is_available(self) -> bool:
+        """Check if the BLE device is available.
+
+        For BLE, we can only determine availability if we're connected.
+        Unlike the base class which uses ping, BLE requires pairing.
+        """
+        return self._is_connected
+
     def get_device_info(self) -> dict:
         """Get BLE device information."""
         info = super().get_device_info()

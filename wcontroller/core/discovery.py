@@ -79,7 +79,7 @@ class DiscoveryEngine:
         try:
             import scapy.all as scapy
             # ARP scan
-            arp_request = scapy.ARP(p=str(network))
+            arp_request = scapy.ARP(pdst=str(network))
             broadcast = scapy.Ether(dst="ff:ff:ff:ff:ff:ff")
             arp_request_broadcast = broadcast / arp_request
             answered = scapy.srp(arp_request_broadcast, timeout=self.timeout, verbose=False)[0]
