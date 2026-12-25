@@ -75,6 +75,22 @@ class DeviceCache:
             return True
         return False
 
+    def get_device_by_mac(self, mac: str) -> Optional[dict]:
+        """Get a device by its MAC address."""
+        return self.devices.get(mac.lower())
+
+    def update_device_field(self, mac: str, field: str, value) -> bool:
+        """Update a specific field of a device."""
+        if mac in self.devices:
+            self.devices[mac][field] = value
+            self._save()
+            return True
+        return False
+
+    def update_local_key(self, mac: str, local_key: str) -> bool:
+        """Update the local_key for Tuya devices."""
+        return self.update_device_field(mac, "local_key", local_key)
+
     def clear(self) -> None:
         """Clear all cached devices."""
         self.devices = {}
